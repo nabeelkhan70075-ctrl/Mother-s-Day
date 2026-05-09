@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mum | Mother's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #fdf2f8;
+            --pink-mid: #f9a8d4;
+            --pink-dark: #be185d;
+            --text-color: #4a4a4a;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--pink-light);
+            background-image: radial-gradient(#f472b6 0.5px, transparent 0.5px);
+            background-size: 20px 20px; /* Polka dot background like video */
+            color: var(--text-color);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .active { display: flex; } /* Show active screen */
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, .script { font-family: 'Caveat', cursive; color: var(--pink-dark); }
+
+        /* BUTTONS */
+        .btn {
+            background-color: var(--pink-dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(190, 24, 93, 0.3);
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        /* PAGE 1: ENVELOPE */
+        .envelope-container { margin-top: 50px; cursor: pointer; position: relative; }
+        .envelope-img { width: 280px; transition: transform 0.5s; }
+        .tap-hint { margin-top: 20px; font-size: 0.9rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* PAGE 2: INTRO CARD */
+        .profile-pic {
+            width: 120px; height: 120px;
+            background: white; border: 4px solid var(--pink-mid);
+            border-radius: 50%; padding: 10px; margin-bottom: 20px;
+        }
+        .card {
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); text-align: center;
+            width: 100%;
+        }
+
+        /* PAGE 3: BOUQUET (Grid) */
+        .flower-grid { width: 100%; display: grid; gap: 15px; }
+        .flower-item {
+            background: white; padding: 20px; border-radius: 15px;
+            text-align: center; cursor: pointer; border: 2px solid transparent;
+        }
+        .flower-item.revealed { border-color: var(--pink-mid); }
+        .flower-text { display: none; margin-top: 10px; font-size: 0.9rem; font-style: italic; }
+
+        /* PAGE 5: THE LETTER */
+        .letter {
+            background: #fffdf8;
+            background-image: repeating-linear-gradient(white 0px, white 24px, #e5e7eb 25px);
+            padding: 40px 30px;
+            border-radius: 5px;
+            line-height: 25px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <section id="screen1" class="screen active">
+        <p class="script" style="font-size: 1.5rem;">For Mum</p>
+        <h1 style="font-size: 2.5rem; text-align: center;">a little something for you</h1>
+        <p style="margin-bottom: 30px;">happy mother's day ♡</p>
+        
+        <div class="envelope-container" onclick="nextScreen(2)">
+            <div style="font-size: 100px;">✉️</div>
+            <div style="position: absolute; top: 40%; left: 40%; background: var(--pink-dark); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold;">M</div>
+        </div>
+        <p class="tap-hint">Tap the seal to open</p>
+    </section>
+
+    <section id="screen2" class="screen">
+        <div class="profile-pic">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKVUn7iM8FMEU24/giphy.gif" width="100%">
+        </div>
+        <div class="card">
+            <h1>Happy Mother's Day</h1>
+            <p class="script" style="font-size: 1.4rem;">for Mum ♡</p>
+            <hr style="margin: 20px 0; opacity: 0.2;">
+            <p>Today is yours. A whole little garden of gratitude—for every meal, every late-night talk, and every quiet way you held us together.</p>
+            <button class="btn" onclick="nextScreen(3)">PICK A FLOWER FOR MUM →</button>
+        </div>
+    </section>
+
+    <section id="screen3" class="screen">
+        <h1 style="font-size: 2rem; margin-bottom: 10px;">a tiny bouquet of gratitude</h1>
+        <p style="font-size: 0.9rem; margin-bottom: 30px;">pick each flower — there's a little note inside ♡</p>
+        
+        <div class="flower-grid">
+            <div class="flower-item" onclick="revealFlower(this)">
+                <div style="font-size: 40px;">🌸</div>
+                <p><strong>The Way You Listen</strong></p>
+                <p class="flower-text">"You remember the small things... it always feels like being heard, not just answered."</p>
+            </div>
+            <div class="flower-item" onclick="revealFlower(this)">
+                <div style="font-size: 40px;">🌺</div>
+                <p><strong>Your Kitchen, Your Warmth</strong></p>
+                <p class="flower-text">"The smell of your cooking is the smell of home. A plate from you can fix almost anything."</p>
+            </div>
+            <div class="flower-item" onclick="revealFlower(this)">
+                <div style="font-size: 40px;">🌷</div>
+                <p><strong>Your Strength</strong></p>
+                <p class="flower-text">"Thank you for being my anchor when the world gets a little too loud."</p>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="nextScreen(4)">SEE MY MESSAGE →</button>
+    </section>
+
+    <section id="screen4" class="screen">
+        <div class="letter">
+            <h1 style="font-size: 1.8rem; margin-bottom: 15px;">Dearest Mum,</h1>
+            <p>There's no card big enough for everything I'd like to say, so I made you this little garden instead.</p>
+            <br>
+            <p>Thank you for the small and unseen things—the lunches packed, the worries you carried alone, the times you put yourself last. I noticed. I still notice.</p>
+            <br>
+            <p>I hope today you feel celebrated. I hope you eat something you didn't have to cook, and someone tells you how beautiful you are.</p>
+            <br>
+            <p>With all my love,</p>
+            <p class="script" style="font-size: 1.8rem;">Your Favorite Child</p>
+        </div>
+        <button class="btn" style="background: #ccc;" onclick="nextScreen(1)">↺ START AGAIN</button>
+    </section>
+
+    <script>
+        function nextScreen(screenNum) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            // Show the target screen
+            document.getElementById('screen' + screenNum).classList.add('active');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function revealFlower(element) {
+            element.classList.add('revealed');
+            const text = element.querySelector('.flower-text');
+            text.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
