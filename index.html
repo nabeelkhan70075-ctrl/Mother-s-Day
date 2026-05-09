@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink-light: #fdf2f8; --pink-mid: #f9a8d4; --pink-dark: #be185d; }
+        body { font-family: 'Nunito', sans-serif; background-color: var(--pink-light); text-align: center; margin: 0; }
+        .screen { display: none; min-height: 100vh; flex-direction: column; align-items: center; padding: 40px 20px; }
+        .active { display: flex; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); width: 100%; max-width: 400px; }
+        .btn { background: var(--pink-dark); color: white; padding: 12px 25px; border-radius: 25px; border: none; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        .flower-item { background: white; padding: 15px; margin: 10px 0; border-radius: 15px; width: 100%; border: 2px solid transparent; }
+        .revealed { border-color: var(--pink-mid); }
+        .f-text { display: none; font-size: 0.9rem; margin-top: 10px; color: #555; }
+        .letter { background: #fffdf8; padding: 30px; border-radius: 10px; text-align: left; line-height: 1.6; border-left: 5px solid var(--pink-mid); }
+    </style>
+</head>
+<body>
+
+    <section id="s1" class="screen active">
+        <h1 style="font-family:'Caveat'; font-size: 3rem; color: var(--pink-dark);">For Mum</h1>
+        <div onclick="next(2)" style="font-size: 100px; cursor: pointer; position: relative; margin: 40px 0;">
+            ✉️ <div style="position:absolute; top:40%; left:43%; background:var(--pink-dark); color:white; font-size:20px; width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid white;">M</div>
+        </div>
+        <p>TAP THE SEAL TO OPEN</p>
+    </section>
+
+    <section id="s2" class="screen">
+        <div class="card">
+            <div style="font-size: 50px;">🐷</div>
+            <h1 style="color: var(--pink-dark);">Happy Mother's Day</h1>
+            <p>Today is yours. A little garden of gratitude for everything you do.</p>
+            <button class="btn" onclick="next(3)">PICK A FLOWER →</button>
+        </div>
+    </section>
+
+    <section id="s3" class="screen">
+        <h2>Pick a flower ♡</h2>
+        <div class="flower-item" onclick="rev(this)">🌸 <b>The Way You Listen</b> <p class="f-text">You always make me feel heard and understood.</p></div>
+        <div class="flower-item" onclick="rev(this)">🍥 <b>Your Cooking</b> <p class="f-text">Your food is the taste of home and comfort.</p></div>
+        <div class="flower-item" onclick="rev(this)">🌷 <b>Your Patience</b> <p class="f-text">Thank you for being my safe place to land.</p></div>
+        <button class="btn" onclick="next(4)">READ MY LETTER →</button>
+    </section>
+
+    <section id="s4" class="screen">
+        <div class="letter">
+            <h2 style="font-family:'Caveat'; color:var(--pink-dark);">Dearest Mum,</h2>
+            <p>Thank you for the small and unseen things. I noticed. I still notice.</p>
+            <p>I hope you feel as loved today as you've always made me feel.</p>
+            <p>With all my love,</p>
+            <p style="font-family:'Caveat'; font-size: 1.5rem;">Your Child</p>
+        </div>
+        <button class="btn" style="background:#888;" onclick="next(1)">↺ RESTART</button>
+    </section>
+
+    <script>
+        function next(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            window.scrollTo(0,0);
+        }
+        function rev(e) {
+            e.classList.add('revealed');
+            e.querySelector('.f-text').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
